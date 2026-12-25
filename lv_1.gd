@@ -13,15 +13,17 @@ func _process(delta: float) -> void:
 		if  $"CanvasLayer/target".position.x - $"CanvasLayer/player".position.x  < 20 and !targetSlide:
 			targetSlide = true
 			$"CanvasLayer/target".position.x -= 100
-		if $CanvasLayer/player.position.x + 50> $CanvasLayer/block8.position.x:
+		if $CanvasLayer/player.position.x + 50> $CanvasLayer/block8.position.x and $CanvasLayer/player.is_on_floor():
 			$CanvasLayer/next.disabled = false
 			$"CanvasLayer/next".visible = true
 			gameEnded = true
 			$CanvasLayer/Label.text = "Congratulations, you won this level"
 			$"CanvasLayer/Label".visible = true
+			Helper.gameEnded = true 
 		if $CanvasLayer/player.position.y > 500:
 			$CanvasLayer/retry.disabled = false
 			gameEnded = true
+			Helper.gameEnded = true
 			$CanvasLayer/Label.text = "Oops, you can try again"
 			$CanvasLayer/Label.visible = true
 			$CanvasLayer/retry.visible = true
@@ -31,7 +33,9 @@ func _process(delta: float) -> void:
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if !gameEnded:
+		$CanvasLayer/player/AnimatedSprite2D.play("die")
 		$CanvasLayer/retry.disabled = false
+		Helper.gameEnded = true
 		$CanvasLayer/Label.visible = true
 		$CanvasLayer/retry.visible = true
 		gameEnded = true
@@ -40,4 +44,5 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 
 func _on_button_pressed() -> void:
+	Helper.gameEnded = false
 	get_tree().reload_current_scene()
