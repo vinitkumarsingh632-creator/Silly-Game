@@ -2,12 +2,13 @@ extends CharacterBody2D
 var run = false
 var flipped = false
 func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+			velocity += get_gravity() * delta * 3.0
 	if !Helper.gameEnded:
 		
 		if is_on_floor() and !run:
 				$AnimatedSprite2D.play("idle")
-		if not is_on_floor():
-			velocity += get_gravity() * delta * 3.0
+		
 		if Input.is_action_pressed("ui_right"):
 			$AnimatedSprite2D.play("run")
 			run = true
@@ -36,4 +37,4 @@ func _physics_process(delta: float) -> void:
 			$AnimatedSprite2D.play("idle")
 			velocity.x = 0
 		
-		move_and_slide()
+	move_and_slide()
