@@ -1,14 +1,29 @@
 [gd_scene format=3 uid="uid://vdelldr7b8u8"]
 
+[ext_resource type="Script" uid="uid://jqdlderw860x" path="res://lv_1.gd" id="1_c4o0f"]
 [ext_resource type="Texture2D" uid="uid://dwexeaf42vmx8" path="res://bg.jpg" id="1_if3o6"]
 [ext_resource type="PackedScene" uid="uid://cxp0cs55i1eoo" path="res://block.tscn" id="1_ydort"]
 [ext_resource type="PackedScene" uid="uid://b8neokog72by3" path="res://player.tscn" id="2_gmob6"]
 [ext_resource type="PackedScene" uid="uid://bmvyx5d1s5n4o" path="res://cutter.tscn" id="4_m5q4o"]
+[ext_resource type="PackedScene" uid="uid://uxxkvfd5nluf" path="res://flag.tscn" id="5_iefvx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c4o0f"]
+bg_color = Color(0, 0.34632105, 0.24703792, 0.9647059)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+expand_margin_left = 32.0
+expand_margin_right = 32.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3c8v5"]
+bg_color = Color(0.6, 0.6, 0.6, 0.45490196)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m5q4o"]
 size = Vector2(11, 570)
 
 [node name="lv1" type="Node2D" unique_id=1215841931]
+script = ExtResource("1_c4o0f")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1152904691]
 
@@ -30,7 +45,7 @@ scale = Vector2(1.0226201, 1.0640286)
 position = Vector2(141, 492)
 scale = Vector2(1.0226201, 1.0640286)
 
-[node name="block3" parent="CanvasLayer" unique_id=1226384740 instance=ExtResource("1_ydort")]
+[node name="target" parent="CanvasLayer" unique_id=1226384740 instance=ExtResource("1_ydort")]
 position = Vector2(282, 492)
 scale = Vector2(1.0226201, 1.0640286)
 
@@ -38,14 +53,85 @@ scale = Vector2(1.0226201, 1.0640286)
 position = Vector2(423, 492)
 scale = Vector2(1.0226201, 1.0640286)
 
+[node name="block5" parent="CanvasLayer" unique_id=2032912080 instance=ExtResource("1_ydort")]
+position = Vector2(567.00006, 492)
+scale = Vector2(1.0250801, 1.0640286)
+
+[node name="block6" parent="CanvasLayer" unique_id=540641678 instance=ExtResource("1_ydort")]
+position = Vector2(708.00006, 492)
+scale = Vector2(1.0250801, 1.0640286)
+
+[node name="block7" parent="CanvasLayer" unique_id=488942830 instance=ExtResource("1_ydort")]
+position = Vector2(851, 492)
+scale = Vector2(1.0250801, 1.0640286)
+
+[node name="block8" parent="CanvasLayer" unique_id=1305180334 instance=ExtResource("1_ydort")]
+modulate = Color(0, 0.82866263, 0.2287782, 1)
+position = Vector2(990, 492)
+scale = Vector2(1.0250801, 1.0640286)
+
+[node name="TextureRect" parent="CanvasLayer/block8" index="0" unique_id=680337394]
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 1)
+
+[node name="CollisionShape2D" parent="CanvasLayer/block8" index="1" unique_id=2062437939]
+scale = Vector2(2, 1)
+
+[node name="cutter" parent="CanvasLayer" unique_id=1963108081 instance=ExtResource("4_m5q4o")]
+position = Vector2(1205, 463)
+
 [node name="player" parent="CanvasLayer" unique_id=2078162463 instance=ExtResource("2_gmob6")]
 position = Vector2(87, 386)
 
-[node name="StaticBody2D" parent="CanvasLayer" unique_id=1963108081 instance=ExtResource("4_m5q4o")]
-position = Vector2(1054, 255)
+[node name="flag" parent="CanvasLayer" unique_id=2093511926 instance=ExtResource("5_iefvx")]
+position = Vector2(1016, 315)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=593682869]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.5
+offset_top = -65.0
+offset_right = 152.5
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_c4o0f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="retry" type="Button" parent="CanvasLayer" unique_id=568111920]
+visible = false
+offset_left = 552.0
+offset_top = 385.0
+offset_right = 673.0
+offset_bottom = 434.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_3c8v5")
+text = "RETRY"
+
+[node name="next" type="Button" parent="CanvasLayer" unique_id=112252130]
+visible = false
+offset_left = 552.0
+offset_top = 386.0
+offset_right = 673.0
+offset_bottom = 435.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_3c8v5")
+text = "NEXT"
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1582327171]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1857787025]
 position = Vector2(-5.5, 275)
 shape = SubResource("RectangleShape2D_m5q4o")
+
+[connection signal="area_entered" from="CanvasLayer/player/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="CanvasLayer/retry" to="." method="_on_button_pressed"]
+
+[editable path="CanvasLayer/block8"]
+[editable path="CanvasLayer/player"]
