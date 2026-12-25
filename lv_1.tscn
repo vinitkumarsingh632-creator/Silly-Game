@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://vdelldr7b8u8"]
+
+[ext_resource type="Texture2D" uid="uid://dwexeaf42vmx8" path="res://bg.jpg" id="1_if3o6"]
+[ext_resource type="PackedScene" uid="uid://cxp0cs55i1eoo" path="res://block.tscn" id="1_ydort"]
+[ext_resource type="PackedScene" uid="uid://b8neokog72by3" path="res://player.tscn" id="2_gmob6"]
+[ext_resource type="PackedScene" uid="uid://bmvyx5d1s5n4o" path="res://cutter.tscn" id="4_m5q4o"]
+
+[node name="lv1" type="Node2D" unique_id=1215841931]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1152904691]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1477557893]
+self_modulate = Color(0.42164698, 0.42164698, 0.42164698, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_if3o6")
+expand_mode = 1
+
+[node name="block" parent="CanvasLayer" unique_id=2138325921 instance=ExtResource("1_ydort")]
+position = Vector2(0, 327)
+
+[node name="block2" parent="CanvasLayer" unique_id=1702957655 instance=ExtResource("1_ydort")]
+position = Vector2(141, 327)
+
+[node name="block3" parent="CanvasLayer" unique_id=1226384740 instance=ExtResource("1_ydort")]
+position = Vector2(282, 327)
+
+[node name="block4" parent="CanvasLayer" unique_id=1821309834 instance=ExtResource("1_ydort")]
+position = Vector2(423, 327)
+
+[node name="player" parent="CanvasLayer" unique_id=2078162463 instance=ExtResource("2_gmob6")]
+position = Vector2(84, 221)
+
+[node name="StaticBody2D" parent="CanvasLayer" unique_id=1963108081 instance=ExtResource("4_m5q4o")]
+position = Vector2(1054, 255)

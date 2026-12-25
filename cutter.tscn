@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bmvyx5d1s5n4o"]
+
+[ext_resource type="Texture2D" uid="uid://b4r8u2fj8ukiw" path="res://cutter.png" id="1_vd457"]
+[ext_resource type="Script" uid="uid://605khnfgcl1w" path="res://cutter.gd" id="1_yntp1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_if3o6"]
+radius = 86.05231
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1963108081]
+constant_angular_velocity = 4.1887903
+script = ExtResource("1_yntp1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=884219936]
+offset_left = -87.0
+offset_top = -89.0
+offset_right = 94.0
+offset_bottom = 83.0
+texture = ExtResource("1_vd457")
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404633678]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_if3o6")

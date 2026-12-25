@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cxp0cs55i1eoo"]
+
+[ext_resource type="Texture2D" uid="uid://d4gxexh381xts" path="res://grass block.webp" id="1_im0tn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xfwl5"]
+size = Vector2(141, 105)
+
+[node name="block" type="StaticBody2D" unique_id=2138325921]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=680337394]
+offset_right = 141.0
+offset_bottom = 105.0
+texture = ExtResource("1_im0tn")
+expand_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2062437939]
+position = Vector2(70.5, 52.5)
+shape = SubResource("RectangleShape2D_xfwl5")
