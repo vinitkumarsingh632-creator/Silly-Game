@@ -300,6 +300,11 @@ animations = [{
 "name": &"jump",
 "speed": 5.0
 }, {
+"frames": [],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_606se")
@@ -343,10 +348,8 @@ script = ExtResource("1_i3pqv")
 position = Vector2(0, 1.1920929e-07)
 scale = Vector2(2.5260417, 3.2968748)
 sprite_frames = SubResource("SpriteFrames_7lmhl")
-animation = &"die"
+animation = &"new_animation"
 autoplay = "idle"
-frame = 17
-frame_progress = 1.0
 offset = Vector2(-1.1876273, -0.3033199)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=190229094]

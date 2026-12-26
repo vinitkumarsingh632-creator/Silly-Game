@@ -35,3 +35,7 @@ func _on_retry_pressed() -> void:
 	
 	Helper.gameEnded = false
 	get_tree().reload_current_scene()
+
+
+func _on_next_pressed() -> void:
+	pass # Replace with function body.

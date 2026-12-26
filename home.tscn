@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://bu0d8n71upych"]
+
+[ext_resource type="Script" uid="uid://cv8gh4m5qrwaq" path="res://home.gd" id="1_lxycn"]
+[ext_resource type="Texture2D" uid="uid://dwexeaf42vmx8" path="res://bg.jpg" id="1_o1ld7"]
+[ext_resource type="PackedScene" uid="uid://b8neokog72by3" path="res://player.tscn" id="2_2ayvv"]
+[ext_resource type="PackedScene" uid="uid://cxp0cs55i1eoo" path="res://block.tscn" id="3_w1mvj"]
+[ext_resource type="PackedScene" uid="uid://dkohqg3t41j6n" path="res://spike.tscn" id="4_2ayvv"]
+[ext_resource type="PackedScene" uid="uid://bmvyx5d1s5n4o" path="res://cutter.tscn" id="6_vqw7c"]
+
+[sub_resource type="SystemFont" id="SystemFont_r2dtb"]
+font_names = PackedStringArray("DejaVu Math TeX Gyre")
+font_italic = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hs0m"]
+bg_color = Color(0.17935453, 0.40881786, 0.14070807, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o1ld7"]
+size = Vector2(113, 84.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ayvv"]
+size = Vector2(106, 72.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1mvj"]
+size = Vector2(96, 686)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxycn"]
+bg_color = Color(0, 0.4849081, 0.09969544, 1)
+corner_radius_top_left = 30
+corner_radius_bottom_right = 30
+
+[node name="home" type="Node2D" unique_id=1073774059]
+script = ExtResource("1_lxycn")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1724811113]
+modulate = Color(0.5462317, 0.5462317, 0.5462317, 1)
+offset_right = 1153.0
+offset_bottom = 647.0
+texture = ExtResource("1_o1ld7")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=1876153274]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 428.0
+offset_top = 36.0
+offset_right = 738.0
+offset_bottom = 119.0
+grow_horizontal = 2
+theme_override_fonts/font = SubResource("SystemFont_r2dtb")
+theme_override_font_sizes/font_size = 60
+text = "Silly Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="player" parent="." unique_id=2078162463 instance=ExtResource("2_2ayvv")]
+position = Vector2(176, 313)
+
+[node name="AnimatedSprite2D" parent="player" index="0" unique_id=1413127257]
+animation = &"run"
+frame = 0
+frame_progress = 0.0
+
+[node name="block" parent="." unique_id=2138325921 instance=ExtResource("3_w1mvj")]
+position = Vector2(109, 418)
+
+[node name="block3" parent="." unique_id=1463477643 instance=ExtResource("3_w1mvj")]
+position = Vector2(391, 418)
+
+[node name="block4" parent="." unique_id=63943639 instance=ExtResource("3_w1mvj")]
+position = Vector2(532, 418)
+
+[node name="block5" parent="." unique_id=630564078 instance=ExtResource("3_w1mvj")]
+position = Vector2(673, 418)
+
+[node name="block6" parent="." unique_id=226360660 instance=ExtResource("3_w1mvj")]
+position = Vector2(814, 377)
+
+[node name="play" type="StaticBody2D" parent="." unique_id=1482453377]
+
+[node name="TextureButton" type="Label" parent="play" unique_id=1324801977]
+offset_left = 955.0
+offset_top = 350.0
+offset_right = 1073.0
+offset_bottom = 471.0
+theme_override_font_sizes/font_size = 49
+theme_override_styles/normal = SubResource("StyleBoxFlat_2hs0m")
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="play" unique_id=772869355]
+position = Vector2(1013, 392.25)
+shape = SubResource("RectangleShape2D_o1ld7")
+
+[node name="Area2D" type="Area2D" parent="play" unique_id=1622254290]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="play/Area2D" unique_id=1958884661]
+position = Vector2(1013, 373.25)
+shape = SubResource("RectangleShape2D_2ayvv")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1412819046]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1204390188]
+position = Vector2(1124, 309)
+shape = SubResource("RectangleShape2D_w1mvj")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1713455855]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=361146037]
+position = Vector2(54, 313)
+shape = SubResource("RectangleShape2D_w1mvj")
+
+[node name="spike" parent="." unique_id=1308612684 instance=ExtResource("4_2ayvv")]
+position = Vector2(562, 392)
+
+[node name="Sprite2D" parent="spike" index="0" unique_id=1285678704]
+position = Vector2(-14.892153, 5.25)
+scale = Vector2(0.4628968, 0.8220339)
+
+[node name="CollisionShape2D" parent="spike/Area2D" parent_id_path=PackedInt32Array(1308612684, 675942700) index="0" unique_id=1827949825]
+position = Vector2(-13, 7)
+scale = Vector2(0.73649615, 1)
+
+[node name="cutter" parent="." unique_id=1803612564 instance=ExtResource("6_vqw7c")]
+position = Vector2(-31, 397)
+
+[node name="desc" type="Label" parent="." unique_id=1940099729]
+visible = false
+offset_left = 324.0
+offset_top = 186.0
+offset_right = 834.0
+offset_bottom = 261.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_lxycn")
+text = "Dodge the danger. Reach PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=799111443]
+visible = false
+offset_left = 507.0
+offset_top = 264.0
+offset_right = 638.0
+offset_bottom = 309.0
+theme_override_font_sizes/font_size = 20
+text = "GOT IT"
+
+[connection signal="area_entered" from="play/Area2D" to="." method="_on_play"]
+[connection signal="area_entered" from="spike/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+
+[editable path="player"]
+[editable path="spike"]

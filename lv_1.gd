@@ -46,3 +46,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func _on_button_pressed() -> void:
 	Helper.gameEnded = false
 	get_tree().reload_current_scene()
+
+
+func _on_next_pressed() -> void:
+	pass # Replace with function body.

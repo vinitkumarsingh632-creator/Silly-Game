@@ -1,5 +1,7 @@
 extends Node
-
+var level = 1
+var startup = true
+var popup = true
 var gameEnded = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
