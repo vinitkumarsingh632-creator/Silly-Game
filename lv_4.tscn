@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://c8dw60ytobko2"]
+
+[ext_resource type="Texture2D" uid="uid://dwexeaf42vmx8" path="res://bg.jpg" id="1_bb281"]
+[ext_resource type="Script" uid="uid://chewae006sohg" path="res://lv_4.gd" id="1_u3mit"]
+[ext_resource type="PackedScene" uid="uid://cxp0cs55i1eoo" path="res://block.tscn" id="2_jjy8k"]
+[ext_resource type="PackedScene" uid="uid://b8neokog72by3" path="res://player.tscn" id="3_u3mit"]
+[ext_resource type="PackedScene" uid="uid://dkohqg3t41j6n" path="res://spike.tscn" id="4_k0bw4"]
+[ext_resource type="PackedScene" uid="uid://uxxkvfd5nluf" path="res://flag.tscn" id="5_jggah"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0bw4"]
+bg_color = Color(0, 0.34632105, 0.24703792, 0.9647059)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+expand_margin_left = 32.0
+expand_margin_right = 32.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r2dtb"]
+bg_color = Color(0.6, 0.6, 0.6, 0.45490196)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jggah"]
+size = Vector2(20, 642)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0bw4"]
+size = Vector2(60, 674)
+
+[node name="lv_4" type="Node2D" unique_id=1501390779]
+script = ExtResource("1_u3mit")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=440700305]
+modulate = Color(0.5464054, 0.5464054, 0.5464054, 1)
+offset_right = 1150.0
+offset_bottom = 648.0
+texture = ExtResource("1_bb281")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1014245331]
+
+[node name="first" type="Node2D" parent="CanvasLayer" unique_id=1201291413]
+
+[node name="block" parent="CanvasLayer/first" unique_id=2138325921 instance=ExtResource("2_jjy8k")]
+position = Vector2(0, 184)
+
+[node name="target1" parent="CanvasLayer/first" unique_id=1741350531 instance=ExtResource("2_jjy8k")]
+position = Vector2(280, 184)
+
+[node name="block2" parent="CanvasLayer/first" unique_id=1646987209 instance=ExtResource("2_jjy8k")]
+position = Vector2(141, 184)
+
+[node name="target2" parent="CanvasLayer/first" unique_id=1679858162 instance=ExtResource("2_jjy8k")]
+position = Vector2(562, 184)
+
+[node name="block4" parent="CanvasLayer/first" unique_id=1897592420 instance=ExtResource("2_jjy8k")]
+position = Vector2(421, 184)
+
+[node name="block10" parent="CanvasLayer/first" unique_id=671564369 instance=ExtResource("2_jjy8k")]
+position = Vector2(703, 184)
+
+[node name="spike" parent="CanvasLayer/first" unique_id=1308612684 instance=ExtResource("4_k0bw4")]
+visible = false
+position = Vector2(630, 160)
+
+[node name="third" type="Node2D" parent="CanvasLayer" unique_id=477087065]
+
+[node name="block11" parent="CanvasLayer/third" unique_id=1961778295 instance=ExtResource("2_jjy8k")]
+position = Vector2(560, 792)
+
+[node name="block12" parent="CanvasLayer/third" unique_id=880066595 instance=ExtResource("2_jjy8k")]
+position = Vector2(701, 792)
+
+[node name="block13" parent="CanvasLayer/third" unique_id=1788488647 instance=ExtResource("2_jjy8k")]
+position = Vector2(840, 792)
+
+[node name="block14" parent="CanvasLayer/third" unique_id=689804971 instance=ExtResource("2_jjy8k")]
+position = Vector2(981, 792)
+
+[node name="TextureRect" parent="CanvasLayer/third/block14" index="0" unique_id=680337394]
+modulate = Color(0.05778499, 0.5813527, 0.20076078, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="flag" parent="CanvasLayer/third" unique_id=2093511926 instance=ExtResource("5_jggah")]
+position = Vector2(960, 608)
+
+[node name="second" type="Node2D" parent="CanvasLayer" unique_id=1171094919]
+
+[node name="block6" parent="CanvasLayer/second" unique_id=331218412 instance=ExtResource("2_jjy8k")]
+position = Vector2(590, 472)
+
+[node name="block7" parent="CanvasLayer/second" unique_id=1897755927 instance=ExtResource("2_jjy8k")]
+position = Vector2(731, 472)
+
+[node name="block8" parent="CanvasLayer/second" unique_id=1816548427 instance=ExtResource("2_jjy8k")]
+position = Vector2(870, 472)
+
+[node name="block9" parent="CanvasLayer/second" unique_id=737791954 instance=ExtResource("2_jjy8k")]
+position = Vector2(1011, 472)
+
+[node name="player" parent="CanvasLayer" unique_id=2078162463 instance=ExtResource("3_u3mit")]
+position = Vector2(60, 80)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1259186086]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.5
+offset_top = -65.0
+offset_right = 152.5
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_k0bw4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="retry" type="Button" parent="CanvasLayer" unique_id=1535267494]
+visible = false
+offset_left = 526.0
+offset_top = 385.0
+offset_right = 647.0
+offset_bottom = 434.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_r2dtb")
+text = "RETRY"
+
+[node name="next" type="Button" parent="CanvasLayer" unique_id=1587762059]
+visible = false
+offset_left = 526.0
+offset_top = 385.0
+offset_right = 647.0
+offset_bottom = 434.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_r2dtb")
+text = "NEXT"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=814302830]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2082327346]
+position = Vector2(-10, 319)
+shape = SubResource("RectangleShape2D_jggah")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1440962028]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=38729478]
+position = Vector2(1180, 335)
+shape = SubResource("RectangleShape2D_k0bw4")
+
+[connection signal="area_entered" from="CanvasLayer/first/spike/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="CanvasLayer/retry" to="." method="_on_retry_pressed"]
+
+[editable path="CanvasLayer/first/spike"]
+[editable path="CanvasLayer/third/block14"]
