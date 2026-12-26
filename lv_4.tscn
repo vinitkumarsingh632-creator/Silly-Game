@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b8neokog72by3" path="res://player.tscn" id="3_u3mit"]
 [ext_resource type="PackedScene" uid="uid://dkohqg3t41j6n" path="res://spike.tscn" id="4_k0bw4"]
 [ext_resource type="PackedScene" uid="uid://uxxkvfd5nluf" path="res://flag.tscn" id="5_jggah"]
+[ext_resource type="PackedScene" uid="uid://bmvyx5d1s5n4o" path="res://cutter.tscn" id="7_r2dtb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0bw4"]
 bg_color = Color(0, 0.34632105, 0.24703792, 0.9647059)
@@ -91,6 +92,9 @@ position = Vector2(590, 472)
 [node name="block7" parent="CanvasLayer/second" unique_id=1897755927 instance=ExtResource("2_jjy8k")]
 position = Vector2(731, 472)
 
+[node name="cutter" parent="CanvasLayer/second" unique_id=1803612564 instance=ExtResource("7_r2dtb")]
+position = Vector2(-120, 448)
+
 [node name="block8" parent="CanvasLayer/second" unique_id=1816548427 instance=ExtResource("2_jjy8k")]
 position = Vector2(870, 472)
 
@@ -151,7 +155,9 @@ position = Vector2(1180, 335)
 shape = SubResource("RectangleShape2D_k0bw4")
 
 [connection signal="area_entered" from="CanvasLayer/first/spike/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="CanvasLayer/second/cutter/Area2D" to="." method="_on_cutter_entered"]
 [connection signal="pressed" from="CanvasLayer/retry" to="." method="_on_retry_pressed"]
 
 [editable path="CanvasLayer/first/spike"]
 [editable path="CanvasLayer/third/block14"]
+[editable path="CanvasLayer/second/cutter"]
