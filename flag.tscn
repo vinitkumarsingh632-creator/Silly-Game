@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://davejx2oojuqn" path="res://win (1).png" id="1_l1sgl"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1sgl"]
+size = Vector2(13, 20)
+
 [node name="flag" type="StaticBody2D" unique_id=2093511926]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1886903911]
@@ -14,7 +17,6 @@ offset_transform_scale = Vector2(-1, 1)
 texture = ExtResource("1_l1sgl")
 expand_mode = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=265411012]
-position = Vector2(177.73802, 1.3913841)
-scale = Vector2(-1.4327945, 1.7380289)
-polygon = PackedVector2Array(31, 7, 30, 27, 30, 52, 30, 86, 30, 102, 34, 103, 34, 44, 40, 44, 47, 43, 53, 37, 63, 37, 69, 38, 81, 29, 89, 31, 94, 29, 89, 28, 80, 22, 68, 23, 57, 16, 46, 17, 35, 11, 33, 7)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2021009273]
+position = Vector2(134, 173)
+shape = SubResource("RectangleShape2D_l1sgl")

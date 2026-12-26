@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://cf4fysy7xecwm"]
+
+[ext_resource type="Script" uid="uid://dr3v4hlmb614y" path="res://lv_3.gd" id="1_0yapr"]
+[ext_resource type="Texture2D" uid="uid://dwexeaf42vmx8" path="res://bg.jpg" id="1_b6fpn"]
+[ext_resource type="PackedScene" uid="uid://cxp0cs55i1eoo" path="res://block.tscn" id="2_xynp2"]
+[ext_resource type="PackedScene" uid="uid://b8neokog72by3" path="res://player.tscn" id="3_xynp2"]
+[ext_resource type="PackedScene" uid="uid://uxxkvfd5nluf" path="res://flag.tscn" id="5_54lrk"]
+[ext_resource type="PackedScene" uid="uid://dkohqg3t41j6n" path="res://spike.tscn" id="6_gfe5q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gfe5q"]
+bg_color = Color(0, 0.34632105, 0.24703792, 0.9647059)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+expand_margin_left = 32.0
+expand_margin_right = 32.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s3sri"]
+bg_color = Color(0.6, 0.6, 0.6, 0.45490196)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0yapr"]
+size = Vector2(40, 682)
+
+[node name="lv_3" type="Node2D" unique_id=198044844]
+script = ExtResource("1_0yapr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1105793148]
+modulate = Color(0.44031206, 0.44031206, 0.44031206, 1)
+offset_right = 1150.0
+offset_bottom = 648.0
+texture = ExtResource("1_b6fpn")
+expand_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1743641353]
+
+[node name="block" parent="CanvasLayer" unique_id=2138325921 instance=ExtResource("2_xynp2")]
+position = Vector2(0, 184)
+
+[node name="block5" parent="CanvasLayer" unique_id=970990620 instance=ExtResource("2_xynp2")]
+position = Vector2(564, 184)
+
+[node name="block3" parent="CanvasLayer" unique_id=241675557 instance=ExtResource("2_xynp2")]
+position = Vector2(282, 184)
+
+[node name="block6" parent="CanvasLayer" unique_id=1513488202 instance=ExtResource("2_xynp2")]
+position = Vector2(730, 472)
+
+[node name="block7" parent="CanvasLayer" unique_id=432633027 instance=ExtResource("2_xynp2")]
+position = Vector2(871, 472)
+
+[node name="block8" parent="CanvasLayer" unique_id=1858774043 instance=ExtResource("2_xynp2")]
+modulate = Color(0.22802883, 0.5637721, 0.17376524, 1)
+position = Vector2(1012, 472)
+
+[node name="player" parent="CanvasLayer" unique_id=2078162463 instance=ExtResource("3_xynp2")]
+position = Vector2(50, 80)
+
+[node name="flag" parent="CanvasLayer" unique_id=2093511926 instance=ExtResource("5_54lrk")]
+position = Vector2(1000, 304)
+
+[node name="spike" parent="CanvasLayer" unique_id=1215394601 instance=ExtResource("6_gfe5q")]
+visible = false
+position = Vector2(940, 448)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=725109138]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.5
+offset_top = -65.0
+offset_right = 152.5
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_gfe5q")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="retry" type="Button" parent="CanvasLayer" unique_id=1875587738]
+visible = false
+offset_left = 526.0
+offset_top = 385.0
+offset_right = 647.0
+offset_bottom = 434.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_s3sri")
+text = "RETRY"
+
+[node name="next" type="Button" parent="CanvasLayer" unique_id=1795469713]
+visible = false
+offset_left = 526.0
+offset_top = 385.0
+offset_right = 647.0
+offset_bottom = 434.0
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_s3sri")
+text = "NEXT"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=945298765]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1687111359]
+position = Vector2(-20, 331)
+shape = SubResource("RectangleShape2D_0yapr")
+
+[connection signal="area_entered" from="CanvasLayer/spike/Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="pressed" from="CanvasLayer/retry" to="." method="_on_retry_pressed"]
+
+[editable path="CanvasLayer/spike"]

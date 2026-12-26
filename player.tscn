@@ -334,7 +334,7 @@ animations = [{
 size = Vector2(43, 144)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8gr2b"]
-size = Vector2(43, 142)
+size = Vector2(43, 149)
 
 [node name="player" type="CharacterBody2D" unique_id=2078162463]
 script = ExtResource("1_i3pqv")
@@ -356,5 +356,5 @@ shape = SubResource("RectangleShape2D_dx0e4")
 [node name="Area2D" type="Area2D" parent="." unique_id=29153307]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2043379731]
-position = Vector2(-1, 33)
+position = Vector2(-1, 36.5)
 shape = SubResource("RectangleShape2D_8gr2b")
